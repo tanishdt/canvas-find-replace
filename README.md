@@ -7,6 +7,18 @@ Native-feeling Find and Replace for Obsidian Canvas. Quickly locate and edit rep
 **Version:** 1.0.0  
 **Author:** Tanish Vijay · [tanish.digital](https://tanish.digital)
 
+## Screenshots
+
+The actual plugin panel rendered in a disposable, synthetic Canvas browser test. These are not screenshots from a native Obsidian vault.
+
+### Desktop (1024px)
+
+![Canvas Find & Replace desktop synthetic fixture](https://github.com/tanishdt/canvas-find-replace/releases/download/v1.0.0/canvas-find-replace-demo-1024.png)
+
+### Narrow viewport (360px)
+
+![Canvas Find & Replace narrow viewport synthetic fixture](https://github.com/tanishdt/canvas-find-replace/releases/download/v1.0.0/canvas-find-replace-demo-360.png)
+
 ## Install manually
 
 1. Download the [latest release ZIP](https://github.com/tanishdt/canvas-find-replace/releases/latest). Extract it into your vault's `.obsidian/plugins/` directory. It contains the folder `canvas-find-replace` with `manifest.json`, `main.js` and `styles.css`.
@@ -52,7 +64,7 @@ The live Canvas methods are undocumented Obsidian internals and feature-checked.
 
 ## Verification
 
-19 automated tests pass: matching, case, literal punctuation and Unicode, one/all replacement, exact card and edge preservation, undo, no-match, conflicts, read-only/editing guard, failed mutation and rollback, and keyboard/confirmation behavior in a synthetic Canvas/DOM fixture. Native Obsidian desktop/mobile rendering and save synchronization require acceptance testing on a disposable vault. A Chromium harness is included for synthetic desktop and mobile viewport testing. Native Obsidian rendering and save synchronization still require disposable-vault acceptance testing.
+19 automated tests pass: matching, case, literal punctuation and Unicode, one/all replacement, exact card and edge preservation, undo, no-match, conflicts, read-only/editing guard, failed mutation and rollback, and keyboard/confirmation behavior in a synthetic Canvas/DOM fixture. Native Obsidian desktop/mobile rendering and save synchronization require acceptance testing on a disposable vault. The Chromium harness also passed at 1024px and 360px using the released plugin code: shortcut entry, navigation, case toggle, one/all replacement, confirmation, undo, conflict checks, literal-safe previews, and viewport bounds. Native Obsidian rendering and save synchronization still require disposable-vault acceptance testing.
 
 ## Credit and attribution
 
