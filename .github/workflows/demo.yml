@@ -1,0 +1,34 @@
+name: Render verified synthetic Canvas screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/demo.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install supported Chromium
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify browser fixture and capture UI
+        run: npm run test:browser
+      - name: Attach screenshot assets to existing release (no overwrite)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s canvas-find-replace-demo-1024.png
+          test -s canvas-find-replace-demo-360.png
+          gh release upload v1.0.0 canvas-find-replace-demo-1024.png canvas-find-replace-demo-360.png
