@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.zip
+canvas-find-replace-demo-*.png

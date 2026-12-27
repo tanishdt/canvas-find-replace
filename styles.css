@@ -1,0 +1,42 @@
+.cfr-panel {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 35;
+  width: min(420px, calc(100% - 36px));
+  max-height: calc(100% - 30px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+.cfr-panel [hidden] { display: none !important; }
+.cfr-header, .cfr-row, .cfr-options { display: flex; align-items: center; gap: 6px; }
+.cfr-header { justify-content: space-between; }
+.cfr-header strong { font-size: var(--font-ui-medium); }
+.cfr-panel button { cursor: pointer; flex-shrink: 0; padding-inline: 8px; }
+.cfr-panel button:disabled { opacity: .5; cursor: default; }
+.cfr-panel .cfr-link { margin-left: auto; box-shadow: none; background: transparent; color: var(--text-accent); }
+.cfr-check { display: flex; align-items: center; gap: 6px; }
+.cfr-panel .cfr-input { min-width: 0; flex: 1; width: auto; }
+.cfr-status { color: var(--text-muted); overflow-wrap: anywhere; }
+.cfr-panel .cfr-preview, .cfr-after { display: block; width: 100%; overflow: hidden; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; height: auto; min-height: 36px; padding: 7px 9px; background: var(--background-secondary); border-radius: 6px; }
+.cfr-panel mark { background: var(--text-highlight-bg); color: var(--text-normal); border-radius: 2px; }
+.cfr-replace { display: flex; flex-direction: column; gap: 7px; }
+.cfr-actions { flex-wrap: wrap; }
+.cfr-confirm { border: 1px solid var(--color-orange); padding: 9px; border-radius: 7px; }
+.cfr-confirm p { margin: 0 0 8px; }
+.cfr-confirm button { margin-right: 6px; }
+.cfr-scope { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.cfr-match-node { outline: 3px solid var(--interactive-accent); outline-offset: 4px; }
+@media (max-width: 500px) {
+  .cfr-panel { top: 5px; right: 5px; width: calc(100% - 10px); padding: 9px; }
+  .cfr-panel button { min-height: 34px; }
+}

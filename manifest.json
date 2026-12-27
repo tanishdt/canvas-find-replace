@@ -1,0 +1,10 @@
+{
+  "id": "canvas-find-replace",
+  "name": "Canvas Find & Replace",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.2",
+  "description": "Find, navigate and safely replace text across the active Canvas's text cards using Ctrl+F and Ctrl+H.",
+  "author": "Tanish Vijay",
+  "authorUrl": "https://tanish.digital",
+  "isDesktopOnly": false
+}

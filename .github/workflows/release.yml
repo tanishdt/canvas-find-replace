@@ -1,0 +1,73 @@
+name: Verify and release Canvas Find & Replace
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manifest.json'
+      - 'main.js'
+      - 'styles.css'
+      - 'versions.json'
+      - 'tests/**'
+      - 'package.json'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: canvas-find-replace-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source and unit tests
+        run: |
+          node --check main.js
+          npm test
+          node -e "const m=require('./manifest.json'); const p=require('./package.json'); const v=require('./versions.json'); if(m.version!==p.version || v[m.version]!==m.minAppVersion) throw Error('Version mismatch');"
+      - name: Optional browser installation
+        id: browser-install
+        continue-on-error: true
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Verify browser fixture and render screenshots
+        if: steps.browser-install.outcome == 'success'
+        run: npm run test:browser
+      - name: Package plugin
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./manifest.json').version")
+          name="Canvas-Find-and-Replace-${version}.zip"
+          mkdir -p dist/canvas-find-replace
+          cp main.js manifest.json styles.css versions.json README.md dist/canvas-find-replace/
+          (cd dist && zip -q -r "../$name" canvas-find-replace)
+          unzip -t "$name"
+          sha256sum main.js manifest.json styles.css versions.json "$name" > SHA256SUMS.txt
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - name: Publish verified release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.package.outputs.version }}
+          ZIP_NAME: ${{ steps.package.outputs.name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; not overwriting any assets."
+            exit 0
+          fi
+          assets=(main.js manifest.json styles.css versions.json "$ZIP_NAME" SHA256SUMS.txt)
+          for demo in canvas-find-replace-demo-1024.png canvas-find-replace-demo-360.png; do
+            if [[ -f "$demo" ]]; then assets+=("$demo"); fi
+          done
+          gh release create "$tag" "${assets[@]}" --target "$GITHUB_SHA" --title "Canvas Find & Replace $VERSION" --notes "Find and replace literal text across Canvas text cards. Ctrl+F/Ctrl+H, match count and navigation, case sensitivity, one/all replacement with confirmation and guarded undo. Verified with automated synthetic tests. Native Obsidian acceptance remains pending. If present, demo screenshot assets depict the synthetic test fixture, not a native vault. Extract the ZIP into .obsidian/plugins and enable Canvas Find & Replace."
