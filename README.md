@@ -19,7 +19,15 @@ The actual plugin panel rendered in a disposable, synthetic Canvas browser test.
 
 ![Canvas Find & Replace narrow viewport synthetic fixture](https://github.com/tanishdt/canvas-find-replace/releases/download/v1.0.0/canvas-find-replace-demo-360.png)
 
-## Install manually
+## Installation
+
+Requires Obsidian 1.7.2 or later. [Latest release: v1.0.0](https://github.com/tanishdt/canvas-find-replace/releases/tag/v1.0.0).
+
+### With BRAT
+
+Install and enable [BRAT](https://github.com/TfTHacker/obsidian42-brat), run **BRAT: Add a beta plugin for testing**, and paste `https://github.com/tanishdt/canvas-find-replace`. Enable **Canvas Find & Replace** under Community plugins. If BRAT cannot install the release on your device, use the manual installation below; native Obsidian/BRAT installation has not been verified.
+
+### Install manually
 
 1. Download the [latest release ZIP](https://github.com/tanishdt/canvas-find-replace/releases/latest). Extract it into your vault's `.obsidian/plugins/` directory. It contains the folder `canvas-find-replace` with `manifest.json`, `main.js` and `styles.css`.
 2. In Obsidian, open Settings → Community plugins and enable **Canvas Find & Replace**. Refresh/restart Obsidian if the plugin is not listed.
